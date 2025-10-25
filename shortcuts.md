@@ -26,3 +26,7 @@ PrintScrn: Take Screenshot
 
 Mouse-Select: Copy to PRIMARY
 Middle-Mouse-Click: Paste from PRIMARY
+
+SUPER + SHIFT + H/J/K/L: Resize window in Left/Down/Up/Right
+SUPER + SHIFT + [Arrow]: Move window in [Arrow-direction]
+SUPER + SHIFT + G: Toggle split (dwindle layout)
