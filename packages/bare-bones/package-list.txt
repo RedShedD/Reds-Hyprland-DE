@@ -18,3 +18,5 @@ swappy
 hyprpaper
 playerctl
 waybar
+man-db
+man-pages
