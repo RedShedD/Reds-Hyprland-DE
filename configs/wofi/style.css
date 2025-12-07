@@ -1,20 +1,65 @@
 /* Created by user */
 
-#entry:selected {
-background-color: #00B3FE;
-color: white;
+*{
+	font-family: "NotoSansMono-Regular", monospace;
 }
 
-#window{
-border-radius:10px;
-background-color:white;
+
+#window {
+    background-color: #000000;
+    border-radius: 10px;
 }
 
-#input{
-border: 2px solid #00B3FE;	
-border-radius: 10px 10px 0 0;
+#outer-box {
+    background-color: #000000;
+    border-radius: 10px;
+    padding: 5px;
 }
 
-#input:focus{
-border-color:#00B3FE
+#input {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #404040;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 5px;
 }
+
+#input {
+    border-color: #000000;
+    outline: none;
+	border:none;
+}
+
+#input::selection{
+background-color: transparent;
+color: #ffffff;
+
+}
+
+#inner-box {
+    background-color: #000000;
+}
+
+#scroll {
+    background-color: #000000;
+}
+
+#text {
+    color: #ffffff;
+    padding: 5px;
+}
+
+#entry {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 5px;
+    
+    border-radius: 4px;
+    outline: none;
+    }
+
+#entry:focus {
+	font-weight: bold;
+	    
+	outline: none;}
