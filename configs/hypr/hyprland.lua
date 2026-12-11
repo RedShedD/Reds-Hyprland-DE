@@ -27,7 +27,9 @@ hl.monitor({
 
 local terminal    = "kitty"
 local fileManager = "nautilus"
-local menu        = "wofi --show drun"
+-- Modified by user: toggles. Closes the launcher if it is already open, and
+-- closes the clipboard list (Super+V) first so wofi windows never stack.
+local menu        = "pkill -f '^wofi --show drun' || { pkill -x wofi; wofi --show drun; }"
 
 
 -------------------
@@ -49,6 +51,8 @@ local menu        = "wofi --show drun"
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("waybar")
+    -- Records everything copied into the clipboard history (Super+V). Needs cliphist.
+    hl.exec_cmd("wl-paste --watch cliphist store")
 end)
 
 
@@ -258,7 +262,8 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+-- Modified by user: was Super+V, which is now the clipboard history (see below)
+hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 -- hl.bind(mainMod .. " + P", hl.dsp.window.pseudo()) -- dwindle
 
@@ -308,7 +313,15 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 hl.bind("Print", hl.dsp.exec_cmd("~/.local/bin/screenshot"))
 
 -- App launcher
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
+
+-- Clipboard history: small wofi list at the bottom centre, just above waybar.
+-- The 55 is waybar's 40px plus a 10px gap, plus 5px because wofi's window ends
+-- up 10px taller than --height and grows around its centre.
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard-history.sh", {
+    float = true,
+    move  = { "(monitor_w - window_w) * 0.5", "monitor_h - window_h - 55" },
+}))
 
 -- Status bar
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill waybar || waybar"))

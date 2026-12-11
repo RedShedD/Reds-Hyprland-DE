@@ -1,7 +1,7 @@
 Important Shortcuts:
 
 SUPER + Q: Open Terminal
-SUPER + D: Open App Launcher
+SUPER + D: Open/close App Launcher
 
 SUPER + C: Close open windows
 SUPER + Right-Click: Resize window
@@ -14,10 +14,11 @@ SUPER + SHIFT + S: Move window to special workspace
 
 SUPER + [Arrow]: Move focus to [Arrow-direction]
 
-SUPER + V: Toggle floating mode of window
+SUPER + F: Toggle floating mode of window
 
 CTRL + C: Copy to clipboard
 CTRL + V: Paste from clipboard
+SUPER + V: Clipboard history - Enter or a click pastes the entry (press again to close)
 
 SUPER + B: Toggle status bar
 

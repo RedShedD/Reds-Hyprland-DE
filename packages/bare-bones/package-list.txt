@@ -12,6 +12,8 @@ ttf-nerd-fonts-symbols
 vim
 nautilus
 wl-clipboard
+cliphist
+xdg-utils
 wofi
 grim
 slurp
