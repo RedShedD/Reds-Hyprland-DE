@@ -15,7 +15,6 @@ SUPER + SHIFT + S: Move window to special workspace
 SUPER + [Arrow]: Move focus to [Arrow-direction]
 
 SUPER + V: Toggle floating mode of window
-SUPER + P: Resize window in respect to constraint
 
 CTRL + C: Copy to clipboard
 CTRL + V: Paste from clipboard
@@ -29,4 +28,7 @@ Middle-Mouse-Click: Paste from PRIMARY
 
 SUPER + SHIFT + H/J/K/L: Resize window in Left/Down/Up/Right
 SUPER + SHIFT + [Arrow]: Move window in [Arrow-direction]
-SUPER + SHIFT + G: Toggle split (dwindle layout)
+3-Finger-Swipe: Resize window
+
+SUPER + L: Lock screen
+Display-Key: Toggle screen on/off

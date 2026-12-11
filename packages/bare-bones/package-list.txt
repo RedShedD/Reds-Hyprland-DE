@@ -8,6 +8,7 @@ pipewire-alsa
 wireplumber
 ttf-dejavu
 noto-fonts
+ttf-nerd-fonts-symbols
 vim
 yazi
 wl-clipboard
@@ -16,7 +17,9 @@ grim
 slurp
 swappy
 hyprpaper
+hyprlock
 playerctl
+brightnessctl
 waybar
 man-db
 man-pages

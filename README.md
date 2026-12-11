@@ -20,4 +20,8 @@ A custom Hyprland-based keyboard driven desktop environment for Arch Linux, insp
 
 It is advised to copy this repo onto a portable drive, mount it and call the install.sh script from there, to prevent the need of installing git to clone the repository - keeps the system cleaner.
 
-Don't forget to check out shortcuts.md
+Don't forget to check out shortcuts.txt
+
+## Notes
+
+- The Hyprland config is written in Lua (`configs/hypr/hyprland.lua`), which needs Hyprland 0.55 or newer. `hyprland.conf` is the older config it was converted from; Hyprland ignores it while `hyprland.lua` exists.

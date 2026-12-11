@@ -4,24 +4,76 @@
     "margin-bottom": 10,
     "margin-left": 10,
     "margin-right": 10,
-    
-    "modules-left": ["cpu", "memory"],
-    "modules-center": ["hyprland/workspaces"],
-    "modules-right": ["clock"],
-    
+    "modules-left": ["cpu", "memory", "battery"],
+    "modules-center": ["ext/workspaces"],
+    "modules-right": ["network", "backlight", "pulseaudio", "clock"],
     "cpu": {
         "format": "CPU: {usage}%"
     },
-    
     "memory": {
-        "format": "RAM: {used:0.1f}/{total:0.1f}GB"
+        "format": "RAM: {used:0.1f}/{total:0.1f}GB + {swapUsed:0.1f}/{swapTotal:0.1f}GB",
+         "tooltip-format": "RAM: {used:0.1f}/{total:0.1f}GB\nSwap: {swapUsed:0.1f}/{swapTotal:0.1f}GB",
+        "interval": 10
     },
-    
-    "hyprland/workspaces": {
-        "format": "{name}"
+    // Workspace buttons. Not hyprland/workspaces: that module clicks by sending
+    // the legacy "dispatch workspace N" string over Hyprland's IPC socket, which
+    // Hyprland rejects in Lua config mode. ext/workspaces switches workspaces
+    // through the ext-workspace-v1 Wayland protocol instead, so no dispatch
+    // string is involved and clicking works regardless of config language.
+    "ext/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        // Sorted by name, not "sort-by-id": Hyprland sends ext-workspace
+        // handles only a name ("1", "2", ...), never an id, so sort-by-id had
+        // nothing to sort on and kept creation order -- a newly created 1 landed
+        // after 2 and 3. All-numeric names are sorted numerically (10 after 9).
+        "sort-by-name": true,
+        "all-outputs": true,
+        // Puts the hand cursor on the module's event box. Without it only the
+        // buttons carry a hand, and GDK on Wayland re-resolves the cursor when
+        // the pointer enters the surface rather than when it crosses between
+        // widgets inside it -- so entering a button from above gave a hand while
+        // entering it from the side kept the arrow. Claiming the whole module
+        // means the cursor is already a hand before the button is reached.
+        // GTK3 has no CSS "cursor" property, so this is the only knob.
+        "cursor": true
     },
-    
     "clock": {
-        "format": "{:%H:%M %d.%m.%Y}"
+    "format": "{:%H:%M %d.%m.%Y}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+        "mode": "month",
+        "weeks-pos": "left",
+        "on-scroll": 1,
+        "format": {
+            "months": "<span color='#ffffff'><b>{}</b></span>",
+            "days": "<span color='#cccccc'>{}</span>",
+            "weekdays": "<span color='#888888'><b>{}</b></span>",
+            "today": "<span color='#ffffff'><b><u>{}</u></b></span>"
+        }
+    }
+},
+    "backlight": {
+        "format": "󰃞 {percent}%"
+    },
+    "pulseaudio": {
+        "format": "󰕾 {volume}%"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "󰁹 {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰂄 {capacity}%"
+    },
+    "network": {
+        "interface": "wl*",
+        "format-wifi": "{icon} {signalStrength}%",
+        "format-disconnected": "",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid}",
+        "interval": 10
     }
 }
