@@ -10,7 +10,7 @@ ttf-dejavu
 noto-fonts
 ttf-nerd-fonts-symbols
 vim
-yazi
+nautilus
 wl-clipboard
 wofi
 grim

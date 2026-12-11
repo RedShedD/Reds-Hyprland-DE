@@ -26,7 +26,7 @@ hl.monitor({
 ---------------------
 
 local terminal    = "kitty"
-local fileManager = "yazi"
+local fileManager = "nautilus"
 local menu        = "wofi --show drun"
 
 
